@@ -1,0 +1,290 @@
+/* ─── Reset ──────────────────────────────────────────────────────────── */
+.posts-carousel-block {
+	box-sizing: border-box;
+}
+.posts-carousel-block *,
+.posts-carousel-block *::before,
+.posts-carousel-block *::after {
+	box-sizing: border-box;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────── */
+.pc-header {
+	margin-bottom: 24px;
+}
+.pc-heading {
+	margin: 0 0 8px;
+	padding: 0;
+	line-height: 1.2;
+}
+.pc-subheading {
+	margin: 0;
+	padding: 0;
+}
+
+/* ─── Track ──────────────────────────────────────────────────────────── */
+.pc-track-wrapper {
+	overflow: hidden;
+}
+.pc-track {
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	padding-bottom: 4px;
+}
+.pc-track::-webkit-scrollbar {
+	display: none;
+}
+
+/* ─── Card ───────────────────────────────────────────────────────────── */
+.pc-card {
+	flex: 0 0 280px;
+	border: 1px solid #e8e8e8;
+	overflow: hidden;
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+}
+.pc-card-image-link {
+	display: block;
+	line-height: 0;
+}
+.pc-card-image {
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+	display: block;
+}
+
+/* CSS placeholder — replaces the broken-image data-URI approach */
+.pc-card-image-placeholder {
+	width: 100%;
+	height: 180px;
+	background: #e0e0e0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.pc-card-image-placeholder::after {
+	content: 'No Image';
+	color: #9e9e9e;
+	font-size: 14px;
+	font-family: sans-serif;
+	font-weight: normal;
+}
+
+.pc-card-body {
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1;
+}
+.pc-card-date {
+	display: block;
+}
+.pc-card-title {
+	margin: 0;
+	padding: 0;
+	line-height: 1.3;
+}
+.pc-card-title a {
+	color: inherit;
+	text-decoration: none;
+}
+.pc-card-title a:hover {
+	text-decoration: underline;
+}
+.pc-card-excerpt {
+	margin: 0;
+	padding: 0;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────── */
+.pc-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 20px;
+}
+
+/* ─── View-All button base ───────────────────────────────────────────── */
+.pc-button {
+	display: inline-block;
+	padding: 5px 22px;
+	background: var(--pc-btn-bg, #111);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	border: none;
+	transition: background 0.25s ease, color 0.25s ease;
+}
+.pc-button:hover {
+	background: var(--pc-border-color, rgba(0,0,0,0.75));
+	color: var(--pc-btn-bg, #fff);
+	opacity: 1;
+}
+
+/* ─── Arrow buttons base ─────────────────────────────────────────────── */
+.pc-arrows {
+	display: flex;
+	gap: 8px;
+}
+.pc-arrow {
+	height: 29px;
+	width: 42px;
+	background: #fff;
+	color: #111;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	line-height: 0;
+	/* width animates between "at limit" (42 px) and "has more" (72 px) */
+	transition: width 0.3s ease, background 0.2s, border-color 0.2s, color 0.2s;
+	overflow: hidden;
+}
+.pc-arrow svg {
+	pointer-events: none;
+	flex-shrink: 0;
+}
+.pc-arrow--has-more {
+	width: 72px;
+}
+
+/* ─── Hex border wrapper (mirrors theme's .hex-btn-wrap technique) ───
+   A wrapper element's ::before pseudo provides the coloured border.
+   The inner button retains its own clip-path so the two layers are
+   independent — matching exactly what the theme does.
+   ──────────────────────────────────────────────────────────────────── */
+.pc-hex-border {
+	position: relative;
+	display: inline-flex;  /* sizes to child; participates in flex layouts */
+	z-index: 0;
+}
+.pc-hex-border::before {
+	content: '';
+	position: absolute;
+	inset: -2px;           /* 2 px outside the button on every side */
+	background: var(--pc-border-color, #e01b24);
+	z-index: -1;
+}
+
+/* Strip the button's own border when a coloured wrapper provides it */
+.pc-hex-border .pc-arrow {
+	border: none;
+}
+
+/* Pill border: rounded rectangle behind a pill button */
+.pc-btn-style-pill .pc-hex-border::before {
+	border-radius: 100px;
+}
+
+/* Square border: plain rectangle, no radius */
+.pc-btn-style-square .pc-hex-border::before {
+	border-radius: 0;
+}
+
+/* Hexagon border for the View All button (inner cut 18px + 2px inset = 20px) */
+.pc-btn-style-hexagon .pc-hex-border::before {
+	clip-path: polygon(
+		20px 0%,
+		calc(100% - 20px) 0%,
+		100% 50%,
+		calc(100% - 20px) 100%,
+		20px 100%,
+		0% 50%
+	);
+}
+
+/* Hexagon border for arrow buttons — smaller element needs a different cut.
+   Arrow inner cut = 11px; with inset: -2px the border element is 4px larger,
+   so the matching border cut is 11 + 2 = 13px (same maths as View All). */
+.pc-btn-style-hexagon .pc-arrows .pc-hex-border::before {
+	clip-path: polygon(
+		13px 0%,
+		calc(100% - 13px) 0%,
+		100% 50%,
+		calc(100% - 13px) 100%,
+		13px 100%,
+		0% 50%
+	);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   Button shape variants
+   The class (pc-btn-style-*) sits on the block wrapper so it cascades
+   to both .pc-button and .pc-arrow children.
+   ──────────────────────────────────────────────────────────────────── */
+
+/* Pill */
+.pc-btn-style-pill .pc-button {
+	border-radius: 100px;
+}
+.pc-btn-style-pill .pc-arrow {
+	border: 1px solid #ccc;
+	border-radius: 100px;
+}
+.pc-btn-style-pill .pc-arrow:hover {
+	background: var(--pc-border-color, #f5f5f5);
+	border-color: #999;
+	color: var(--pc-btn-bg, #111);
+}
+
+/* Square */
+.pc-btn-style-square .pc-button {
+	border-radius: 0;
+}
+.pc-btn-style-square .pc-arrow {
+	border: 1px solid #ccc;
+	border-radius: 0;
+}
+.pc-btn-style-square .pc-arrow:hover {
+	background: var(--pc-border-color, #f5f5f5);
+	border-color: #999;
+	color: var(--pc-btn-bg, #111);
+}
+
+/* Hexagon — horizontal hex via clip-path (mirrors giant-label technique) */
+.pc-btn-style-hexagon .pc-button {
+	border-radius: 0;
+	border: none;
+	padding-left: 32px;
+	padding-right: 32px;
+	clip-path: polygon(
+		18px 0%,
+		calc(100% - 18px) 0%,
+		100% 50%,
+		calc(100% - 18px) 100%,
+		18px 100%,
+		0% 50%
+	);
+}
+.pc-btn-style-hexagon .pc-arrow {
+	border: none;
+	border-radius: 0;
+	background: var(--pc-btn-bg, #111);
+	color: #fff;
+	clip-path: polygon(
+		11px 0%,
+		calc(100% - 11px) 0%,
+		100% 50%,
+		calc(100% - 11px) 100%,
+		11px 100%,
+		0% 50%
+	);
+}
+.pc-btn-style-hexagon .pc-arrow svg {
+	stroke: currentColor;
+}
+.pc-btn-style-hexagon .pc-arrow:hover {
+	background: var(--pc-border-color, #333);
+	color: var(--pc-btn-bg, #fff);
+}
